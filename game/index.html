@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PEBBLEWAKE — Loch Cairn Pavilion Curling</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <header id="club-scoreboard" aria-label="Club Scoreboard">
+      <div class="pavilion-brand">
+        <div class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36">
+            <circle cx="20" cy="20" r="18" fill="#183d5e" stroke="#d8b058" stroke-width="2.2" />
+            <circle cx="20" cy="20" r="11.5" fill="#eff6fb" />
+            <circle cx="20" cy="20" r="6.5" fill="#b82d38" />
+            <circle cx="20" cy="20" r="2.6" fill="#f7f9fb" stroke="#d8b058" stroke-width="1" />
+            <path d="M8 20 L14 14 M32 20 L26 26" stroke="#d8b058" stroke-width="1.4" stroke-linecap="round" opacity="0.65" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">PEBBLEWAKE</span>
+          <span class="brand-sub">LOCH CAIRN PAVILION</span>
+        </div>
+      </div>
+
+      <div class="hanging-board" id="hanging-board">
+        <div class="team-plaque team-crimson" id="plaque-crimson">
+          <div class="team-header">
+            <span class="team-swatch crimson"></span>
+            <span class="team-name">CRIMSON</span>
+            <span class="hammer-badge hidden" id="hammer-crimson" title="Has the Hammer (last stone advantage)">
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                <path d="M4 19 L12 11 M10 5 L19 14 M13 2 L22 11" stroke="#3c2604" stroke-width="3" stroke-linecap="round" />
+                <path d="M4 19 L12 11 M10 5 L19 14 M13 2 L22 11" stroke="#ffe17d" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+              HAMMER
+            </span>
+          </div>
+          <div class="stone-pips" id="pips-crimson" aria-label="Crimson remaining stones"></div>
+        </div>
+
+        <div class="score-digit-box crimson" id="score-crimson">0</div>
+
+        <div class="center-ledger">
+          <div class="end-plate">
+            <span class="end-label">END</span>
+            <span class="end-value" id="end-indicator">1 / 6</span>
+          </div>
+          <div class="ends-strip" id="ends-strip" aria-label="End-by-end scoreboard"></div>
+        </div>
+
+        <div class="score-digit-box amber" id="score-amber">0</div>
+
+        <div class="team-plaque team-amber" id="plaque-amber">
+          <div class="team-header">
+            <span class="hammer-badge hidden" id="hammer-amber" title="Has the Hammer (last stone advantage)">
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                <path d="M4 19 L12 11 M10 5 L19 14 M13 2 L22 11" stroke="#3c2604" stroke-width="3" stroke-linecap="round" />
+                <path d="M4 19 L12 11 M10 5 L19 14 M13 2 L22 11" stroke="#ffe17d" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+              HAMMER
+            </span>
+            <span class="team-name">AMBER</span>
+            <span class="team-swatch amber"></span>
+          </div>
+          <div class="stone-pips" id="pips-amber" aria-label="Amber remaining stones"></div>
+        </div>
+      </div>
+
+      <div class="board-actions">
+        <button type="button" class="brass-btn" id="btn-sound" title="Toggle Sound (M)">SOUND</button>
+        <button type="button" class="brass-btn" id="btn-mode" title="Modes / New Match">MODE</button>
+        <button type="button" class="brass-btn" id="btn-help" title="Controls & Rules (H)">HELP</button>
+      </div>
+    </header>
+
+    <main id="rink-stage">
+      <canvas id="ice-canvas" width="1280" height="554" aria-label="Loch Cairn Pavilion Curling Sheet"></canvas>
+
+      <div id="turn-pill" class="turn-pill hidden" aria-live="polite"></div>
+
+      <section id="end-card" class="wood-card end-card hidden" aria-label="End Summary">
+        <div class="card-rivets"></div>
+        <h2 id="end-card-title">END 6 COMPLETE</h2>
+        <div class="end-card-score" id="end-card-score"></div>
+        <p class="end-card-detail" id="end-card-detail"></p>
+        <p class="end-card-hammer" id="end-card-hammer"></p>
+        <div class="card-buttons">
+          <button type="button" class="action-btn primary" id="btn-next-end">NEXT END</button>
+          <button type="button" class="action-btn" id="btn-rematch">NEW MATCH</button>
+        </div>
+      </section>
+
+      <section id="title-overlay" class="modal-backdrop hidden" aria-label="Welcome to PEBBLEWAKE">
+        <div class="wood-card title-card">
+          <div class="title-crest-row">
+            <span class="brass-rule"></span>
+            <span class="eyebrow">LOCH CAIRN PAVILION · EST. 1894</span>
+            <span class="brass-rule"></span>
+          </div>
+          <h1>PEBBLEWAKE</h1>
+          <p class="tagline">Heritage Highland Curling — every broom stroke melts a persistent sapphire wake across the pebbled ice that bends and speeds every stone to follow.</p>
+          <div class="mode-grid">
+            <button type="button" class="mode-btn selected" data-mode="classic6">
+              <strong>6-End Classic</strong>
+              <span>vs Highland AI Skip · FGZ + Hammer</span>
+            </button>
+            <button type="button" class="mode-btn" data-mode="quick4">
+              <strong>4-End Quick</strong>
+              <span>vs AI Skip · Crisp Championship Match</span>
+            </button>
+            <button type="button" class="mode-btn" data-mode="hotseat">
+              <strong>2-Player Hotseat</strong>
+              <span>Local Skip vs Skip · Shared Mouse &amp; Keys</span>
+            </button>
+            <button type="button" class="mode-btn" data-mode="practice">
+              <strong>Practice Ice</strong>
+              <span>Carve Persistent Wakes &amp; Dial Weight</span>
+            </button>
+          </div>
+          <div class="difficulty-row" id="difficulty-row">
+            <span class="diff-label">AI SKIP:</span>
+            <button type="button" class="diff-chip" data-diff="club">Club</button>
+            <button type="button" class="diff-chip selected" data-diff="skip">Skip</button>
+            <button type="button" class="diff-chip" data-diff="master">Master</button>
+          </div>
+          <button type="button" class="action-btn primary hero-start" id="btn-start-match">TAKE THE HACK</button>
+        </div>
+      </section>
+
+      <section id="help-overlay" class="modal-backdrop hidden" aria-label="Controls and Rules">
+        <div class="wood-card help-card">
+          <h2>PLAYING PEBBLEWAKE</h2>
+          <div class="help-columns">
+            <div>
+              <h3>Delivery &amp; Sweeping</h3>
+              <ul>
+                <li><strong>Aim:</strong> Move cursor on the sheet (or ↑ / ↓) to line up the broom.</li>
+                <li><strong>Set Weight:</strong> Click &amp; hold to release, drag sling, scroll wheel, or keys <code>1</code>–<code>6</code>.</li>
+                <li><strong>Turn:</strong> <code>Q</code> Out-Turn (↺ curls up) · <code>E</code> In-Turn (↻ curls down).</li>
+                <li><strong>Throw:</strong> Click ice, click <strong>DELIVER</strong>, or press <code>Space</code> / <code>Enter</code>.</li>
+                <li><strong>Sweep:</strong> Hold <code>Space</code>, press <code>A</code>/<code>D</code>, or scrub cursor beside stone.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Pebble Wakes &amp; Official Rules</h3>
+              <ul>
+                <li><strong>Persistent Ice Memory:</strong> Sweeping melts a glistening sapphire wake into the pebbled ice that stays for the whole end, boosting glide &amp; cutting curl for later stones.</li>
+                <li><strong>Free Guard Zone:</strong> During rocks 1–5, opponent guards between Hog &amp; House cannot be removed; illegal hits restore the guard.</li>
+                <li><strong>Hammer:</strong> Last stone of the end. Scoring team gives Hammer away; a blank end retains it.</li>
+                <li><strong>Scoring:</strong> Only the team closest to the Brass Button scores—one point per rock closer than opponent's best. Biters count!</li>
+              </ul>
+            </div>
+          </div>
+          <button type="button" class="action-btn primary" id="btn-close-help">BACK TO SHEET</button>
+        </div>
+      </section>
+    </main>
+
+    <footer id="control-deck" aria-label="Delivery and Sweeping Controls">
+      <div class="deck-group deck-turn">
+        <div class="turn-toggle" role="group" aria-label="Stone Handle Rotation">
+          <button type="button" class="turn-btn" id="btn-out-turn" title="Out-Turn counter-clockwise (Q)">
+            <span class="spin-glyph">↺</span>
+            <span>OUT</span>
+          </button>
+          <button type="button" class="turn-btn active" id="btn-in-turn" title="In-Turn clockwise (E)">
+            <span>IN</span>
+            <span class="spin-glyph">↻</span>
+          </button>
+        </div>
+        <div class="wake-telemetry" id="wake-telemetry">
+          <span class="wake-dot" id="wake-dot"></span>
+          <span class="wake-label" id="wake-label">FRESH PEBBLE</span>
+        </div>
+      </div>
+
+      <div class="deck-group deck-weight">
+        <div class="weight-header">
+          <span class="weight-caption">SHOT WEIGHT</span>
+          <span class="weight-zone-name" id="weight-zone-name">DRAW (TEE)</span>
+          <span class="weight-readout" id="weight-readout">50%</span>
+        </div>
+        <div class="weight-track" id="weight-track" role="slider" aria-label="Shot Weight" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <div class="weight-fill" id="weight-fill"></div>
+          <div class="weight-marker" id="weight-marker"></div>
+          <div class="weight-zones-bar">
+            <span>GUARD</span>
+            <span>TOP 12</span>
+            <span>TEE</span>
+            <span>BACK 8</span>
+            <span>HIT</span>
+            <span>TAKE-OUT</span>
+            <span>PEEL</span>
+          </div>
+        </div>
+        <div class="weight-actions">
+          <button type="button" class="deliver-btn" id="btn-deliver">DELIVER</button>
+          <span class="quick-hint">1–6 Presets · Q/E Turn · Space</span>
+        </div>
+      </div>
+
+      <div class="deck-group deck-sweep">
+        <div class="sweep-header">
+          <span class="sweep-caption">BROOM HEAT &amp; SWEEP</span>
+          <span class="skip-call" id="skip-call">READY</span>
+        </div>
+        <div class="heat-track">
+          <div class="heat-fill" id="heat-fill"></div>
+        </div>
+        <div class="sweep-footer">
+          <button type="button" class="sweep-btn" id="btn-sweep">HOLD TO SWEEP</button>
+          <span class="sweep-hint">SPACE / A-D / SCRUB</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
